@@ -14,6 +14,7 @@ This repo has two upstreams, and "upstream" names a different one depending on w
 - **Divergence (as of 2026-12-21):** +21 ahead / -5 behind upstream default branch
 - **Content snapshot (as of 2026-12-21):** Compound Engineering 3.13.1; Every's latest release is 3.41.0
 - **Fork type:** Contribution/maintenance fork
+- **GitHub state:** Archived (read-only) since 2026-09-15. A push or a pull request needs it unarchived first.
 - **Sync cadence:** By hand. Last content sync 2026-06-22, last merge from the fork parent 2026-06-10.
 
 ## StartupBros-specific delta
