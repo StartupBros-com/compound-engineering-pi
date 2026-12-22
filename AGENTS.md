@@ -1,48 +1,24 @@
 # Agent Instructions
 
-This repository contains a Bun/TypeScript CLI that converts Claude Code plugins into other agent platform formats.
+This repo is the Pi package for Compound Engineering (`compound-engineering-pi`): Pi runtime extensions and prompts, a converter CLI, skills and a plugin snapshot generated from Every's Compound Engineering plugin, and a few Pi-owned skills and agents. It is a fork with two upstreams. Read UPSTREAM.md before a sync, a merge from the fork parent, a release, or an edit to a file that looks out of date.
 
-## Working Agreement
+## Generated and owned paths
 
-- **Branching:** Create a feature branch for any non-trivial change. If already on the correct branch for the task, keep using it; do not create additional branches or worktrees unless explicitly requested.
-- **Safety:** Do not delete or overwrite user data. Avoid destructive commands.
-- **Testing:** Run `bun test` after changes that affect parsing, conversion, or output.
-- **Output Paths:** Keep OpenCode output at `opencode.json` and `.opencode/{agents,skills,plugins}`.
-- **ASCII-first:** Use ASCII unless the file already contains Unicode.
+`bun run sync:upstream` deletes and rebuilds `plugins/compound-engineering/`, `skills/` and `agents/`, and writes or removes `pi-resources/compound-engineering/mcporter.json`. A hand edit there lasts until the next sync. The exception is the Pi-owned skills and agents named by `piOwnedSkillNames` and `piOwnedAgentNames` in `scripts/sync-upstream-pi.ts`, which the sync puts back.
 
-## Adding a New Target Provider (e.g., Codex)
+- To change generated content, change it at Every, update the local checkout, then sync. A change to how content is converted is also ported to `src/`, the converter the sync runs. MAINTENANCE.md's upstream-first rule says which changes start at Every.
+- Everything else is edited here.
 
-Use this checklist when introducing a new target provider:
+## Upstream's instruction files
 
-1. **Define the target entry**
-   - Add a new handler in `src/targets/index.ts` with `implemented: false` until complete.
-   - Use a dedicated writer module (e.g., `src/targets/codex.ts`).
+`plugins/compound-engineering/AGENTS.md` is Every's guide to developing their own plugin repo: their release commands, commit scopes and changelog rules. It loads through the `CLAUDE.md` beside it when you read files in that directory. Treat it as a description of upstream. Work in this repo follows this file.
 
-2. **Define types and mapping**
-   - Add provider-specific types under `src/types/`.
-   - Implement conversion logic in `src/converters/` (from Claude -> provider).
-   - Keep mappings explicit: tools, permissions, hooks/events, model naming.
+## Checks
 
-3. **Wire the CLI**
-   - Ensure `convert` and `install` support `--to <provider>` and `--also`.
-   - Keep behavior consistent with OpenCode (write to a clean provider root).
+Run `bun test` before you push. Report the command you ran and what it printed. If you could not run it, say so.
 
-4. **Tests (required)**
-   - Extend fixtures in `tests/fixtures/sample-plugin`.
-   - Add spec coverage for mappings in `tests/converter.test.ts`.
-   - Add a writer test for the new provider output tree.
-   - Add a CLI test for the provider (similar to `tests/cli.test.ts`).
+## Conventions
 
-5. **Docs**
-   - Update README with the new `--to` option and output locations.
-
-## When to Add a Provider
-
-Add a new provider when at least one of these is true:
-
-- A real user/workflow needs it now.
-- The target format is stable and documented.
-- There's a clear mapping for tools/permissions/hooks.
-- You can write fixtures + tests that validate the mapping.
-
-Avoid adding a provider if the target spec is unstable or undocumented.
+- Work on a branch. `main` takes changes only through a pull request.
+- Commit subjects use conventional prefixes (`feat`, `fix`, `chore`, `docs`). A content sync is `chore(sync): update compound engineering to X.Y.Z`.
+- ASCII unless the file already contains Unicode.
