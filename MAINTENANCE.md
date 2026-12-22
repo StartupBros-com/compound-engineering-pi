@@ -65,12 +65,14 @@ COMPOUND_PLUGIN_SOURCE=/path/to/compound-engineering-plugin bun run sync:upstrea
 ```
 
 What sync does:
-1. runs the upstream-capable converter with `--to pi`
+1. runs this repo's converter (`src/index.ts install <plugin> --to pi`) against the upstream plugin checkout
 2. refreshes the vendored `plugins/compound-engineering/` snapshot
 3. regenerates bundled Pi `skills/`
-4. regenerates bundled Pi `agents/`
+4. rebuilds bundled Pi `agents/` (as of 3.13.1 Every ships no standalone agents, so only the Pi-owned ones come back)
 5. refreshes bundled `pi-resources/compound-engineering/mcporter.json` when upstream emits one, or removes the stale bundled config when upstream emits none
-6. preserves package-owned Pi runtime extensions, `prompts/`, and local compatibility skills (`onboarding`, `reproduce-bug`, `slfg`, `todo-resolve`, `todo-triage`)
+6. preserves package-owned Pi runtime extensions, `prompts/`, local compatibility skills (`onboarding`, `reproduce-bug`, `slfg`, `todo-resolve`, `todo-triage`), and the Pi-owned agents listed in `piOwnedAgentNames` in `scripts/sync-upstream-pi.ts`
+
+The script does not fetch the checkout, bump versions, or port converter changes. UPSTREAM.md lists what a sync needs by hand.
 
 After syncing, regenerate local dogfood wrappers:
 
